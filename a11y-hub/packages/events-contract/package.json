@@ -1,0 +1,8 @@
+{
+  "name": "@a11y-hub/events-contract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./schemas/identity.events.json",
+  "description": "Event schemas and contract for A11y Hub (Badfellas Event-Broker)"
+}

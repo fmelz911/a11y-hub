@@ -1,0 +1,27 @@
+# Dependencies & Build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Data & DB
+data/
+*.sqlite
+**/verification-docs/
+**/APP_COMPLIANCE_DIR/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

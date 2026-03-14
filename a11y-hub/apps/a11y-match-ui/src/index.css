@@ -1,0 +1,56 @@
+/* A11y Match UI — WCAG 2.2 AAA-orientiert, Fokus sichtbar */
+:root {
+  --color-bg: #f5f5f5;
+  --color-surface: #fff;
+  --color-text: #1a1a1a;
+  --color-primary: #0d47a1;
+  --color-focus: #0d47a1;
+  --color-focus-ring: 3px solid #0d47a1;
+  --font-sans: system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* Skip-Link: sichtbar beim Fokus */
+.skip-link {
+  position: absolute;
+  top: -3rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-primary);
+  color: #fff;
+  z-index: 100;
+  text-decoration: none;
+  border-radius: 0.25rem;
+}
+.skip-link:focus {
+  top: 0.5rem;
+  outline: var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Fokus für alle interaktiven Elemente */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Live-Region für dynamische Meldungen (Screenreader) */
+[aria-live="polite"] {
+  min-height: 1em;
+}

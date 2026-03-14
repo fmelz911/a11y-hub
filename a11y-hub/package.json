@@ -1,0 +1,22 @@
+{
+  "name": "a11y-hub",
+  "private": true,
+  "description": "A11y Hub – Identity, Events, A11y Match (B2B), A11y Tech Guide (B2C)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run dev --workspace=apps/identity",
+    "dev:events": "npm run dev --workspace=apps/events",
+    "dev:match": "npm run dev --workspace=apps/a11y-match",
+    "dev:tech-guide": "npm run dev --workspace=apps/a11y-tech-guide",
+    "dev:match-ui": "npm run dev --workspace=@a11y-hub/a11y-match-ui",
+    "test": "npm run test --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

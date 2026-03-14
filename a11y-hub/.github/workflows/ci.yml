@@ -1,0 +1,77 @@
+# CI: Build, Test (Coverage), SonarCloud (NFR-006, NFR-007)
+# Voraussetzung: SonarCloud-Projekt anlegen, SONAR_TOKEN in GitHub Secrets hinterlegen.
+# sonar-project.properties: sonar.organization auf eure SonarCloud-Org setzen.
+
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Test + Coverage (Identity)
+        run: npm run test:coverage --workspace=@a11y-hub/identity
+        env:
+          JWT_SECRET: 'ci-secret-min-32-chars-long!!!!!!!!!!'
+
+      - name: Test + Coverage (A11y Match)
+        run: npm run test:coverage --workspace=@a11y-hub/a11y-match
+        env:
+          JWT_SECRET: 'ci-secret-min-32-chars-long!!!!!!!!!!'
+
+  sonarcloud:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    # Optional: Nur wenn SonarCloud aktiviert (Repository-Variable SONARCLOUD_ENABLED = true + Secret SONAR_TOKEN gesetzt)
+    if: (github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && vars.SONARCLOUD_ENABLED == 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Coverage Identity
+        run: npm run test:coverage --workspace=@a11y-hub/identity
+        env:
+          JWT_SECRET: 'ci-secret-min-32-chars-long!!!!!!!!!!'
+
+      - name: Coverage A11y Match
+        run: npm run test:coverage --workspace=@a11y-hub/a11y-match
+        env:
+          JWT_SECRET: 'ci-secret-min-32-chars-long!!!!!!!!!!'
+
+      - name: SonarCloud
+        uses: SonarSource/sonarcloud-github-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
